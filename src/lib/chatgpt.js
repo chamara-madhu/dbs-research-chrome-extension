@@ -2,7 +2,7 @@ export default class ChatGPT {
   constructor() {
     this.url = "https://api.openai.com/v1";
     this.model = "gpt-4o";
-    this.temperature = 0.7;
+    this.temperature = 0.2;
     this.max_tokens = 2048;
     this.apiKey = null;
   }

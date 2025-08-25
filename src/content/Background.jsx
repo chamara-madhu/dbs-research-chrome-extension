@@ -1,8 +1,8 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import ChatGPT from "../lib/chatgpt";
 import { getElementByQuerySelector } from "../uitls/path";
 
-const Content = () => {
+const Background = () => {
   const [elementValue, setElementValue] = useState("");
   const [response, setResponse] = useState({
     classification: "",
@@ -49,7 +49,9 @@ const Content = () => {
       setElementValue("See More button not found");
       setIsLoading(false);
       setAnimateButton(false);
-      console.error('See More button not found or does not contain "See more" text');
+      console.error(
+        'See More button not found or does not contain "See more" text'
+      );
       return;
     }
 
@@ -91,7 +93,8 @@ const Content = () => {
     fetchData();
   }, [elementValue]);
 
-  const isLegitimate = response.classification?.toLowerCase() === "probably legitimate";
+  const isLegitimate =
+    response.classification?.toLowerCase() === "probably legitimate";
 
   return (
     <div>
@@ -165,7 +168,7 @@ const Content = () => {
           >
             {/* Close Button */}
             <button
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none"
+              className="absolute cursor-pointer top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none"
               onClick={() => setIsModalOpen(false)}
               aria-label="Close modal"
             >
@@ -189,8 +192,8 @@ const Content = () => {
             <div className="flex flex-col items-center justify-center text-center overflow-y-auto">
               {isLegitimate ? (
                 <div className="relative">
-                  <div className="absolute inset-0 bg-green-400 opacity-20 rounded-full animate-pulse"></div>
-                  <div className="flex items-center justify-center h-24 w-24 bg-green-100 rounded-full mb-4 z-10">
+                  {/* <div className="absolute inset-0 bg-green-400 opacity-20 rounded-full animate-pulse"></div> */}
+                  <div className="flex items-center justify-center h-18 w-18 bg-green-100 rounded-full mb-4 z-10">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="h-12 w-12 text-green-600"
@@ -209,8 +212,8 @@ const Content = () => {
                 </div>
               ) : (
                 <div className="relative">
-                  <div className="absolute inset-0 bg-red-400 opacity-20 rounded-full animate-pulse"></div>
-                  <div className="flex items-center justify-center h-24 w-24 bg-red-100 rounded-full mb-4 z-10">
+                  {/* <div className="absolute inset-0 bg-red-400 opacity-20 rounded-full animate-pulse"></div> */}
+                  <div className="flex items-center justify-center h-18 w-18 bg-red-100 rounded-full mb-4 z-10">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="h-12 w-12 text-red-600"
@@ -230,10 +233,12 @@ const Content = () => {
               )}
               <h2
                 id="modal-title"
-                className={`text-2xl m-0 font-bold ${
-                  isLegitimate ? "text-green-600" : "text-red-600"
-                }`}
-                style={{ marginBottom: "5px", marginTop: "10px" }}
+                style={{
+                  fontSize: "1.5rem",
+                  margin: "10px 0 5px 0",
+                  fontWeight: "bold",
+                  color: isLegitimate ? "#16a34a" : "#dc2626",
+                }}
               >
                 {response.classification}
               </h2>
@@ -380,4 +385,4 @@ const Content = () => {
   );
 };
 
-export default Content;
+export default Background;

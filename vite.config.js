@@ -8,14 +8,6 @@ export default defineConfig({
   esbuild: {
     loader: 'jsx',
   },
-  // build: {
-  //   rollupOptions: {
-  //     input: {
-  //       popup: './index.html',
-  //       contentScript: 'src/Content.jsx',
-  //     },
-  //   },
-  // },
   plugins: [
     react(),
     crx({ manifest }),
